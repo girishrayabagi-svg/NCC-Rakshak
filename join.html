@@ -3,54 +3,191 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Join NCC Rakshak</title>
+    <title>Join NCC Rakshak | Registration</title>
+    <!-- Link to your main styles.css for the navbar and base fonts -->
     <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        /* Specific Styles for the Registration Page */
+        .registration-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+            background-color: #f0f2f5;
+        }
+
+        .form-card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 650px;
+            border-top: 6px solid #0b2b56;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-header h2 {
+            color: #0b2b56;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="tel"],
+        .form-group select,
+        .form-group input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            border: 1.5px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus {
+            outline: none;
+            border-color: #0056b3;
+            background-color: #f9fbff;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px dashed #ccc;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .btn-register {
+            width: 100%;
+            padding: 15px;
+            background-color: #0b2b56;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn-register:hover {
+            background-color: #003d82;
+            transform: translateY(-2px);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 480px) {
+            .form-card { padding: 25px; }
+            .radio-group { flex-direction: column; gap: 10px; }
+        }
+    </style>
 </head>
 <body>
+
     <nav class="navbar">
         <div class="logo">NCC Rakshak 🇮🇳</div>
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
+            <li><a href="request.html">Request Help</a></li>
         </ul>
     </nav>
 
-    <section class="container">
-        <div class="card" style="max-width: 600px; margin: 0 auto; text-align: left;">
-            <h2 style="color: #0b2b56; margin-bottom: 1rem;">Cadet & Alumni Registration</h2>
+    <div class="registration-container">
+        <div class="form-card">
+            <div class="form-header">
+                <h2>Cadet Enrollment</h2>
+                <p>Join the verified network of NCC Rakshaks</p>
+            </div>
+
             <form id="registrationForm">
-                <label>Full Name</label>
-                <input type="text" placeholder="Enter your name" required style="width:100%; padding:10px; margin:10px 0;">
-
-                <label>NCC Directorate</label>
-                <select style="width:100%; padding:10px; margin:10px 0;">
-                    <option>Maharashtra</option>
-                    <option>Delhi</option>
-                    <option>Karnataka & Goa</option>
-                    <option>Tamil Nadu</option>
-                    <!-- Add other Directorates -->
-                </select>
-
-                <label>Regimental Number</label>
-                <input type="text" placeholder="e.g. MAH/SD/22/..." required style="width:100%; padding:10px; margin:10px 0;">
-
-                <label>Status</label>
-                <div style="margin:10px 0;">
-                    <input type="radio" name="status" value="present"> Present Cadet
-                    <input type="radio" name="status" value="ex"> Ex-Cadet (Alumni)
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="As per NCC Certificate" required>
                 </div>
 
-                <label>Blood Group</label>
-                <select style="width:100%; padding:10px; margin:10px 0;">
-                    <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
-                    <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
-                </select>
+                <div class="form-group">
+                    <label>Regimental Number</label>
+                    <input type="text" placeholder="e.g., KAR/SD/24/..." required>
+                </div>
 
-                <label>Upload ID Card/Certificate (Verification)</label>
-                <input type="file" style="width:100%; padding:10px; margin:10px 0;">
+                <div class="form-group">
+                    <label>NCC Directorate</label>
+                    <select required>
+                        <option value="" disabled selected>Select Directorate</option>
+                        <option>Karnataka & Goa</option>
+                        <option>Maharashtra</option>
+                        <option>Delhi</option>
+                        <option>Uttar Pradesh</option>
+                        <!-- Add more as needed -->
+                    </select>
+                </div>
 
-                <button type="submit" class="btn-primary" style="width:100%; margin-top:20px;">Register for Verification</button>
+                <div class="form-group">
+                    <label>Service Status</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="status" value="present" checked> Present Cadet
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="status" value="ex"> Ex-Cadet (Alumni)
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Blood Group</label>
+                    <select required>
+                        <option>A+</option><option>A-</option>
+                        <option>B+</option><option>B-</option>
+                        <option>O+</option><option>O-</option>
+                        <option>AB+</option><option>AB-</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Upload ID Card / B or C Certificate (PDF/JPG)</label>
+                    <input type="file" accept="image/*,.pdf" required>
+                </div>
+
+                <button type="submit" class="btn-register">Submit for Verification</button>
             </form>
         </div>
-    </section>
+    </div>
+
 </body>
 </html>
