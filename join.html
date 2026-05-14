@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join NCC Rakshak</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">NCC Rakshak 🇮🇳</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+        </ul>
+    </nav>
+
+    <section class="container">
+        <div class="card" style="max-width: 600px; margin: 0 auto; text-align: left;">
+            <h2 style="color: #0b2b56; margin-bottom: 1rem;">Cadet & Alumni Registration</h2>
+            <form id="registrationForm">
+                <label>Full Name</label>
+                <input type="text" placeholder="Enter your name" required style="width:100%; padding:10px; margin:10px 0;">
+
+                <label>NCC Directorate</label>
+                <select style="width:100%; padding:10px; margin:10px 0;">
+                    <option>Maharashtra</option>
+                    <option>Delhi</option>
+                    <option>Karnataka & Goa</option>
+                    <option>Tamil Nadu</option>
+                    <!-- Add other Directorates -->
+                </select>
+
+                <label>Regimental Number</label>
+                <input type="text" placeholder="e.g. MAH/SD/22/..." required style="width:100%; padding:10px; margin:10px 0;">
+
+                <label>Status</label>
+                <div style="margin:10px 0;">
+                    <input type="radio" name="status" value="present"> Present Cadet
+                    <input type="radio" name="status" value="ex"> Ex-Cadet (Alumni)
+                </div>
+
+                <label>Blood Group</label>
+                <select style="width:100%; padding:10px; margin:10px 0;">
+                    <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                    <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+                </select>
+
+                <label>Upload ID Card/Certificate (Verification)</label>
+                <input type="file" style="width:100%; padding:10px; margin:10px 0;">
+
+                <button type="submit" class="btn-primary" style="width:100%; margin-top:20px;">Register for Verification</button>
+            </form>
+        </div>
+    </section>
+</body>
+</html>

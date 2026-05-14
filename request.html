@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Request | NCC Rakshak</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body style="background-color: #fff5f5;">
+    <nav class="navbar" style="background-color: #b91c1c;">
+        <div class="logo">NCC Rakshak Helpdesk 🚨</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Back to Home</a></li>
+        </ul>
+    </nav>
+
+    <section class="container">
+        <div class="card" style="max-width: 500px; margin: 0 auto; border-top: 5px solid #b91c1c;">
+            <h2 style="color: #b91c1c;">Submit Help Request</h2>
+            <p>Your request will be broadcasted to the nearest NCC Battalion and verified volunteers.</p>
+            
+            <form id="helpForm" style="text-align: left; margin-top: 20px;">
+                <label>Type of Emergency</label>
+                <select style="width:100%; padding:12px; margin:10px 0; border: 1px solid #ccc; border-radius: 4px;">
+                    <option>Medical Emergency / Blood Needed</option>
+                    <option>Natural Disaster (Flood/Cyclone)</option>
+                    <option>Accident / Rescue Required</option>
+                    <option>Missing Person Report</option>
+                    <option>Other</option>
+                </select>
+
+                <label>Contact Number</label>
+                <input type="tel" placeholder="Mobile Number" required style="width:100%; padding:12px; margin:10px 0;">
+
+                <label>Current Location</label>
+                <button type="button" onclick="getLocation()" class="btn-secondary" style="width:100%; border: 1px solid #0b2b56; margin-bottom: 10px;">📍 Get My Current Location</button>
+                <textarea placeholder="Specific address or landmarks" rows="3" style="width:100%; padding:12px; margin:10px 0;"></textarea>
+
+                <button type="submit" class="btn-sos" style="width:100%; font-size: 1.2rem; padding: 15px;">BROADCAST EMERGENCY</button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition((position) => {
+                    alert("Location Captured: Lat " + position.coords.latitude + ", Long " + position.coords.longitude);
+                });
+            } else {
+                alert("Geolocation is not supported by this browser.");
+            }
+        }
+    </script>
+</body>
+</html>

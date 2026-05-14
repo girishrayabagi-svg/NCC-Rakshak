@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Command Center | NCC Rakshak</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .admin-wrapper { display: flex; min-height: 100vh; }
+        .sidebar { width: 250px; background: #0b2b56; color: white; padding: 20px; }
+        .main-content { flex: 1; padding: 20px; background: #f0f2f5; }
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 20px; }
+        .stat-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .emergency-row { background: #fff5f5; border-left: 5px solid #dc3545; padding: 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        table { width: 100%; border-collapse: collapse; background: white; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        .status-badge { padding: 5px 10px; border-radius: 15px; font-size: 0.8rem; }
+        .pending { background: #fff3cd; color: #856404; }
+        .verified { background: #d4edda; color: #155724; }
+    </style>
+</head>
+<body>
+
+    <div class="admin-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>Command Center</h2>
+            <p style="font-size: 0.8rem; opacity: 0.7;">Unit: 1 MAH BN NCC</p>
+            <hr style="margin: 20px 0; opacity: 0.3;">
+            <ul style="list-style: none;">
+                <li style="margin-bottom: 15px;"><a href="#" style="color: white; text-decoration: none;">📊 Dashboard</a></li>
+                <li style="margin-bottom: 15px;"><a href="#" style="color: white; text-decoration: none;">🚨 Active Emergencies</a></li>
+                <li style="margin-bottom: 15px;"><a href="#" style="color: white; text-decoration: none;">🎖️ Verify Cadets</a></li>
+                <li style="margin-bottom: 15px;"><a href="#" style="color: white; text-decoration: none;">🩸 Blood Requests</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <h1>Battalion Overview</h1>
+                <button class="btn-primary" onclick="alert('Broadcasting to all cadets...')">📢 Post Announcement</button>
+            </header>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card"><h3>1,240</h3><p>Total Cadets</p></div>
+                <div class="stat-card"><h3>12</h3><p>Active Emergencies</p></div>
+                <div class="stat-card"><h3>85</h3><p>O+ Donors Nearby</p></div>
+            </div>
+
+            <!-- Emergency Feed -->
+            <div class="card">
+                <h3 style="margin-bottom: 15px;">Live Emergency Feed (Real-time)</h3>
+                <div class="emergency-row">
+                    <div>
+                        <strong>Medical: Blood Required (A-)</strong>
+                        <p style="font-size: 0.9rem; color: #666;">City Hospital, Sector 4 | Requested by Cadet Rahul</p>
+                    </div>
+                    <button class="btn-primary" style="background: #28a745;">Deploy Help</button>
+                </div>
+                <div class="emergency-row" style="border-left-color: #ff9933;">
+                    <div>
+                        <strong>Disaster: Water Logging</strong>
+                        <p style="font-size: 0.9rem; color: #666;">Railway Station Road | Traffic coordination needed</p>
+                    </div>
+                    <button class="btn-primary" style="background: #28a745;">Deploy Help</button>
+                </div>
+            </div>
+
+            <!-- Cadet Verification Table -->
+            <div class="card" style="margin-top: 30px;">
+                <h3>Pending Verifications</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Regimental No.</th>
+                            <th>Certificate</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Anjali Sharma</td>
+                            <td>MAH/SW/23/1024</td>
+                            <td><a href="#">view_id.pdf</a></td>
+                            <td><span class="status-badge pending">Pending</span></td>
+                            <td><button onclick="this.parentElement.parentElement.style.display='none'">Approve</button></td>
+                        </tr>
+  <tr>
+                            <td>Ashwini</td>
+                            <td>KAR/SW/23/1024</td>
+                            <td><a href="#">view_id.pdf</a></td>
+                            <td><span class="status-badge pending">Pending</span></td>
+                            <td><button onclick="this.parentElement.parentElement.style.display='none'">Approve</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
